@@ -13,13 +13,9 @@ public class Show {
 
     private Date startTime;
 
-    @OneToOne
-    @JoinColumn(name = "movie_id")
-    private Movie movie;
+    private int movieId;
 
-    @OneToOne
-    @JoinColumn(name = "screen_id")
-    private Screen screen;
+    private int screenId;
 
     @ManyToOne
     @JoinColumn(name = "theater_id")
@@ -28,19 +24,19 @@ public class Show {
     public Show() {
     }
 
-    public Show(int showId, Date startTime, Screen screen, Movie movie) {
+    public Show(int showId, Date startTime, int screenId, int movieId) {
         this.showId = showId;
         this.startTime = startTime;
-        this.screen = screen;
-        this.movie = movie;
+        this.screenId = screenId;
+        this.movieId = movieId;
     }
 
-    public Movie getMovie() {
-        return movie;
+    public int getMovieId() {
+        return movieId;
     }
 
-    public void setMovie(Movie movie) {
-        this.movie = movie;
+    public void setMovieId(int movieId) {
+        this.movieId = movieId;
     }
 
     public int getShowId() {
@@ -51,12 +47,12 @@ public class Show {
         this.showId = showId;
     }
 
-    public Screen getScreen() {
-        return screen;
+    public int getScreenId() {
+        return screenId;
     }
 
-    public void setScreen(Screen screen) {
-        this.screen = screen;
+    public void setScreenId(int screenId) {
+        this.screenId = screenId;
     }
 
     public Date getStartTime() {
@@ -65,5 +61,13 @@ public class Show {
 
     public void setStartTime(Date startTime) {
         this.startTime = startTime;
+    }
+
+    public Theater getTheater() {
+        return theater;
+    }
+
+    public void setTheater(Theater theater) {
+        this.theater = theater;
     }
 }

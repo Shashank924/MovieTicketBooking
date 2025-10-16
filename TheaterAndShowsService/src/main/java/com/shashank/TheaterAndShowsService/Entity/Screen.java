@@ -1,11 +1,17 @@
 package com.shashank.TheaterAndShowsService.Entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
+import lombok.Data;
+import lombok.ToString;
 
 import java.util.List;
 
 @Entity
 @Table(name = "screens")
+@Data
+@ToString(exclude = "theater")
 public class Screen {
 
     @Id
@@ -17,7 +23,13 @@ public class Screen {
     private ScreenType screenType;
 
     @OneToMany(mappedBy = "screen" , cascade = CascadeType.ALL , orphanRemoval = true)
+    @JsonManagedReference
     private List<Seat> screenSeats;
+
+    @ManyToOne
+    @JoinColumn(name = "theater_id")
+    @JsonBackReference
+    private Theater theater;
 
     public Screen() {
     }
@@ -28,20 +40,8 @@ public class Screen {
         this.screenSeats = screenSeats;
     }
 
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
-    }
-
-    public ScreenType getScreenType() {
-        return screenType;
-    }
-
-    public void setScreenType(ScreenType screenType) {
-        this.screenType = screenType;
+    public void setTheater(Theater theater) {
+        this.theater = theater;
     }
 
     public List<Seat> getScreenSeats() {
@@ -50,5 +50,9 @@ public class Screen {
 
     public void setScreenSeats(List<Seat> screenSeats) {
         this.screenSeats = screenSeats;
+    }
+
+    public void addSeats(Seat seat) {
+        screenSeats.add(seat);
     }
 }

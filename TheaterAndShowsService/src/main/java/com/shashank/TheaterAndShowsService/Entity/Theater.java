@@ -1,12 +1,17 @@
 package com.shashank.TheaterAndShowsService.Entity;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @Entity
 @Table(name = "theater")
+@Data
 public class Theater {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -14,12 +19,16 @@ public class Theater {
 
     private String name;
 
-    @OneToOne(cascade = CascadeType.MERGE)
+    @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "location_id")
     private Location location;
 
     @OneToMany(mappedBy = "theater" , cascade = CascadeType.ALL , orphanRemoval = true)
-    private List<Show> shows;
+    private List<Show> shows = new ArrayList<>();
+
+    @OneToMany(mappedBy = "theater" , cascade = CascadeType.ALL)
+    @JsonManagedReference
+    private List<Screen> screens = new ArrayList<>();
 
     public Theater() {
     }
@@ -31,37 +40,15 @@ public class Theater {
         this.shows = shows;
     }
 
-    public Location getLocation() {
-        return location;
+    public void setScreens(List<Screen> screens) {
+        this.screens = screens;
     }
 
-    public void setLocation(Location location) {
-        this.location = location;
+    public List<Screen> getScreens() {
+        return screens;
     }
 
-    public String getName() {
-        return name;
+    public void addScreen(Screen screen) {
+        screens.add(screen);
     }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public List<Show> getShows() {
-        return shows;
-    }
-
-    public void setShows(List<Show> shows) {
-        this.shows = shows;
-    }
-
-    public int getTheaterId() {
-        return theaterId;
-    }
-
-    public void setTheaterId(int theaterId) {
-        this.theaterId = theaterId;
-    }
-
-
 }
